@@ -1,0 +1,19 @@
+# Build artifacts
+/target
+**/*.rs.bk
+
+# Editor and OS junk
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Debug / profiling
+perf.data
+perf.data.old
+flamegraph.svg
+*.profraw
+*.profdata

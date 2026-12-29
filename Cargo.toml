@@ -1,0 +1,34 @@
+[package]
+name = "loc"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+authors = ["notTGY"]
+description = "Fast .gitignore-aware lines-of-code counter with pluggable frontends and relative cognitive-load scoring"
+repository = "https://github.com/notTGY/loc"
+readme = "README.md"
+keywords = ["loc", "cloc", "tokei", "sloc", "gitignore"]
+categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+name = "loc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "loc"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+ignore = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
